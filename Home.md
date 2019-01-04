@@ -25,6 +25,9 @@ Unsupported objects fall, just as in real life.
 ### Creatures
 Creatures have volition and will move on their own.  Creatures are quite dangerous and will defeat any Players which get too close.  
 
+### Items
+Items are objects which may be picked up and carried around.  Some items alter puzzle mechanics (such as swim-trunks which allow Player to swim and dive in water instead of drowning).  Some items may be manually activated for specific effects.  Some items are automatically activated (such as keys upon encountering locks).  Items *occasionally* are more dangerous than creatures.
+
 ### Portals
 Portals are topological features which allow instantaneous travel.  Space which is adjacent to a portal is treated as adjacent to the destination of the portal.  Most portals are simple two-way links.  Some portals are one-way links.  Some portals are groups of portals which all link to each other (based partly on which portals in the group are obstructed and partly on a hidden internal ordering).  
 
