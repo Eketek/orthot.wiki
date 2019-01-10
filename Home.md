@@ -31,8 +31,7 @@ Items are objects which may be picked up and carried around.  Some items alter p
 ### Portals
 Portals are topological features which allow instantaneous travel.  Space which is adjacent to a portal is treated as adjacent to the destination of the portal.  Most portals are simple two-way links.  Some portals are one-way links.  Some portals are groups of portals which all link to each other (based partly on which portals in the group are obstructed and partly on a hidden internal ordering).  
 
-## Technical Details
-
+## Technical Details / Internal Complexities
 
 ### Directions
 Directions are represented as three absolute-space vectors:  Heading, Up, and Forward.  Heading is which direction something points toward.  Up and Forward are orienting vectors to keep graphics and logic consistent under geometric transformations (mainly when crossing portals).  
@@ -63,7 +62,7 @@ The process to move an object is as-follows:
 Closely associated with the movement engine are surfaces and surface interactions.  Surfaces should be paired up between adjacent objects and used to determine friction between the objects, which should then be used to determine how objects interact (move, ride, slide, stop, etc.)
 
 ### Simplified Movement
-For non-volitional objects, the entire movement system is abstracted away.  These use "standard" movement logic which is based on physical properties and surface interactions.
+For non-volitional objects, the entire movement system is abstracted away.  These use "standard" movement logic which is based on physical properties (size, weight, etc) and surface interactions (surface vs surface friction).
 
 
 ### Fused Objects (unimplemented but under consideration)
