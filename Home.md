@@ -33,4 +33,40 @@ Portals are topological features which allow instantaneous travel.  Space which 
 
 ## Technical Details
 
+
+### Directions
+Directions are represented as three absolute-space vectors:  Heading, Up, and Forward.  Heading is which direction something points toward.  Up and Forward are orienting vectors to keep graphics and logic consistent under geometric transformations (mainly when crossing portals).  
+
+### Force
+A force is the starting point for moving an object.  A force has strength, a primary object, and position, heading, and orientation at both its origin and its destination.   A force operates directly on the primary object and on any obstructing objects at the destination.
+
+### Force Propagation
+Forces applied to objects are propagated forward to adjacent objects.  Object force propagation handlers determine how the force affects the object (nothing, pushes, crushing, trigger event, etc).  
+
+### Indirect Force Propagation
+Indirect forces are forces which are are applied to adjacent objects as a side-effect of the movement of a moving object.  This would be for shearing (object rubbing against each other), gravity (vertically stacked objects falling together), and riding (vertically stacked objects moving when something pushes a lower object).
+
+### Topology/Portals
+Portals are topological features.  An object which is adjacent to a portal is treated as adjacent to the portal's destination.  Objects cross portals and objects interact through portals.  Forces which cross portals (both direct and indirect) are subject to geometric transformation (the destination-portal orientation will be applied to the destination-orientation and the destination heading will be rotated to match)
+
+### Movement Engine
+The movement engine accepts forces, processes them, triggers collision logic for what collides, and triggers movement for anything that is not impeded by moving objects. Collisions with fixed objects are handled by object movement handlers.  The movement engine processes forces once per tick.  All forces are treated as concurrent and it attempts to handle them in a consistent and unbiased manner.  The movement engine can accept additional forces while processing (allowing forces to trigger other forces).  If multiple forces are applied to a single object, all forces will propagate, but only one may result in movement - The movement engine selects the force with highest priority then highest strength, attempts to move the object, and if the move fails, it attempts lower priority/strength moves until one succeeds or all fail.
+
+### Main Movement Process
+The process to move an object is as-follows:
+1.  perform a topological scan for the intended movement
+2.  customize the force (mainly set force.strength and force.priority and anything else the move handler needs)
+3.  Submit the force to the movement engine
+4.  React to the force if and when it gets passed back to the move handler.  Typical reaction might be a traversal test, followed by either a relocation or a movement failure
+
+### Surface Interactions
+Closely associated with the movement engine are surfaces and surface interactions.  Surfaces should be paired up between adjacent objects and used to determine friction between the objects, which should then be used to determine how objects interact (move, ride, slide, stop, etc.)
+
+### Simplified Movement
+For non-volitional objects, the entire movement system is abstracted away.  These use "standard" movement logic which is based on physical properties and surface interactions.
+
+
+### Fused Objects (unimplemented but under consideration)
+Fused Objects would be a group of objects which are fused together and which move together or not at all (moving platform, for example).  To move, a fused object would submit a special grouped force to the movement engine.  The grouped force would be a collection of forces (one for each exposed edge ib the direction of movement) which all have to pass a test for impeding collisions for the grouped object to move.  Fused Objects should also account for portals (which may result in the fused object being sliced or colliding with itself in weird ways)
+
 ## History
